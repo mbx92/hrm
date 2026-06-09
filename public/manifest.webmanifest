@@ -1,0 +1,30 @@
+{
+  "name": "HR Management",
+  "short_name": "HRMS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Check-in",
+      "url": "/app/employee/dashboard"
+    },
+    {
+      "name": "Dashboard Admin",
+      "url": "/app/admin/dashboard"
+    }
+  ]
+}

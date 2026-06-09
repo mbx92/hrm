@@ -1,0 +1,99 @@
+---
+description: Pola layout halaman detail/edit — full-bleed putih dengan sidebar border-r, tanpa card wrapper
+globs: **/*.vue
+alwaysApply: false
+---
+
+# Layout Halaman Detail / Edit
+
+Gunakan pola ini untuk semua halaman detail dan edit data (termasuk detail/edit plan, employee, branch, department, dll).
+
+## Struktur
+
+Halaman detail/edit menggantikan konten utama layout secara full-bleed — **tanpa card wrapper** dan **tanpa celah** antara sidebar dan content.
+
+## CSS yang diperlukan
+
+```css
+/* Halaman wrapper — negative margin agar menempel penuh ke batas content area */
+.cal-detail-page {
+    @apply -m-8 flex flex-col lg:-m-10;
+}
+
+/* Badan halaman — full-bleed putih, tanpa border/card */
+.cal-detail-body {
+    @apply flex min-h-0 flex-1 flex-col overflow-hidden;
+    background: var(--app-canvas);
+}
+
+/* Topbar header */
+.cal-detail-topbar {
+    @apply flex h-14 shrink-0 items-center justify-between gap-4 border-b px-5;
+    border-color: var(--app-hairline);
+    background: var(--app-canvas);
+}
+
+/* Container sidebar + content */
+.cal-detail-layout {
+    @apply flex min-h-0 flex-1;
+}
+
+/* Sidebar kiri — border-r sebagai pemisah, tanpa celah */
+.cal-detail-sidebar {
+    @apply w-[220px] shrink-0 overflow-y-auto border-r px-3 py-4;
+    border-color: var(--app-hairline);
+    background: var(--app-canvas);
+}
+
+/* Content kanan — menyatu dengan sidebar */
+.cal-detail-content {
+    @apply min-w-0 flex-1 overflow-y-auto;
+    background: var(--app-canvas);
+}
+```
+
+## Aturan
+
+- **Tanpa `rounded-xl border`** di wrapper utama — jangan pakai card.
+- **Sidebar pakai `border-r`** sebagai satu-satunya pemisah, tanpa gap/padding antara sidebar dan content.
+- **`background: var(--app-canvas)`** di semua bagian (topbar, sidebar, content) — tidak ada `bg-soft` di dalam.
+- **Hindari `overflow-hidden`** di body kecuali memang diperlukan untuk clip rounded corners (tidak relevan karena tanpa card).
+- Flash/notifikasi sukses/gagal ditampilkan di luar body, sebagai `rounded-lg` alert standalone.
+
+## Contoh penerapan di Vue
+
+```vue
+<template>
+  <div class="cal-detail-page">
+    <!-- flash alerts -->
+    <div v-if="flash.success" class="cal-detail-flash cal-detail-flash-success">
+      {{ flash.success }}
+    </div>
+
+    <div class="cal-detail-body">
+      <!-- header -->
+      <header class="cal-detail-topbar">
+        <div class="cal-detail-topbar-left">
+          <button type="button" class="cal-detail-back-btn" @click="back">
+            <ArrowLeft class="h-4 w-4" />
+          </button>
+          <h1 class="cal-detail-title">Judul Halaman</h1>
+        </div>
+        <div class="cal-detail-topbar-right">
+          <button type="submit" class="cal-detail-save-btn">Simpan</button>
+        </div>
+      </header>
+
+      <!-- sidebar + content -->
+      <div class="cal-detail-layout">
+        <aside class="cal-detail-sidebar">
+          <!-- navigasi section -->
+        </aside>
+        <div class="cal-detail-content">
+          <!-- form / detail fields -->
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+```
